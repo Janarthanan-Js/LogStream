@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogStream 50K — Zero-Jank Virtualized Terminal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <div>
+          <h1>LogStream <span class="accent">50K</span></h1>
+          <p class="subtitle">Zero-jank virtualized terminal</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="pauseBtn" class="btn btn-primary" type="button" aria-pressed="false" aria-label="Pause log stream">
+          <span class="btn-dot" id="liveDot" aria-hidden="true"></span>
+          <span id="pauseBtnLabel">Pause Stream</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-bar" aria-label="Live statistics">
+      <div class="stat">
+        <span class="stat-label">Total Logs</span>
+        <span class="stat-value" id="statTotal">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Filtered Count</span>
+        <span class="stat-value" id="statFiltered">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Active DOM Nodes</span>
+        <span class="stat-value" id="statDom">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Stream</span>
+        <span class="stat-value stat-live" id="statStream">LIVE</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filters and search">
+      <div class="control-group">
+        <span class="control-label" id="levelFilterLabel">Level</span>
+        <div class="segmented" id="levelFilter" role="group" aria-labelledby="levelFilterLabel">
+          <button type="button" class="seg-btn active" data-level="ALL" aria-pressed="true">ALL</button>
+          <button type="button" class="seg-btn" data-level="INFO" aria-pressed="false">INFO</button>
+          <button type="button" class="seg-btn" data-level="WARN" aria-pressed="false">WARN</button>
+          <button type="button" class="seg-btn" data-level="ERROR" aria-pressed="false">ERROR</button>
+          <button type="button" class="seg-btn" data-level="DEBUG" aria-pressed="false">DEBUG</button>
+        </div>
+      </div>
+      <div class="control-group control-group-search">
+        <label class="control-label" for="searchInput">Keyword search</label>
+        <div class="search-row">
+          <input id="searchInput" class="input" type="text" placeholder="Search logs..." autocomplete="off" spellcheck="false" aria-label="Search logs" aria-describedby="matchCount searchError">
+          <button type="button" class="btn btn-secondary btn-toggle" id="regexBtn" aria-pressed="false" aria-label="Toggle regex search" title="Regex mode">.*</button>
+          <span class="match-count" id="matchCount" aria-live="polite">0 / 0</span>
+          <button type="button" class="btn btn-secondary" id="prevMatchBtn" title="Previous match (Shift+Enter)" aria-label="Previous match">Prev</button>
+          <button type="button" class="btn btn-secondary" id="nextMatchBtn" title="Next match (Enter)" aria-label="Next match">Next</button>
+        </div>
+        <div class="search-error" id="searchError" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <main class="terminal-shell">
+      <div class="terminal-header">
+        <div class="terminal-title">
+          <span class="dot dot-red" aria-hidden="true"></span>
+          <span class="dot dot-yellow" aria-hidden="true"></span>
+          <span class="dot dot-green" aria-hidden="true"></span>
+          <span class="terminal-title-text">server.log — virtualized view</span>
+        </div>
+        <div class="terminal-meta-wrap">
+          <div class="sparkline-wrap">
+            <span class="sparkline-label">ERR/s</span>
+            <canvas id="errorSparkline" class="sparkline" width="140" height="28" aria-label="Error rate sparkline" role="img"></canvas>
+          </div>
+          <div class="terminal-meta" id="viewportMeta">rows 0–0</div>
+        </div>
+      </div>
+      <div class="log-columns" id="logColumns" aria-hidden="true">
+        <span class="col col-time">TIMESTAMP</span>
+        <span class="col col-level">LEVEL</span>
+        <span class="col col-service">SERVICE</span>
+        <span class="col col-msg">MESSAGE</span>
+      </div>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Log viewport" role="log" aria-live="off" aria-relevant="additions">
+        <div class="spacer" id="spacer">
+          <div class="rows" id="rows"></div>
+        </div>
+      </div>
+      <button type="button" class="jump-btn" id="jumpBtn" aria-hidden="true" tabindex="-1">
+        <span class="jump-arrow" aria-hidden="true">&#8595;</span> Jump to Latest
+      </button>
+    </main>
+
+    <footer class="footer">
+      <span>Rendering window capped at <strong>60</strong> DOM rows.</span>
+      <span class="footer-right" id="footerHint">Pinned to bottom • auto-scroll on</span>
+    </footer>
+  </div>
+
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
