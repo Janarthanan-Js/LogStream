@@ -20,15 +20,7 @@ A vanilla HTML/CSS/JS log inspector that renders **50,000 initial logs** and str
 
 This is a static app. Open `index.html` in a browser, or serve the folder:
 
-```bash
-# Python
-python -m http.server 8000
-
-# Node (if available)
-npx serve .
-```
-
-Then visit `http://localhost:8000`.
+ visit https://logstream-2jdn.vercel.app/
 
 ## Project structure
 
@@ -97,15 +89,8 @@ Then visit `http://localhost:8000`.
 - [x] Keyword search highlights + match count + next/prev jump (implemented)
 - [x] No `innerHTML` for log data (implemented)
 
-## Notes / screenshot
+## Author
 
-Add a screenshot or short screen recording here (e.g. `./screenshot.png`) showing:
-- the stats bar (Total / Filtered / Active DOM Nodes)
-- the virtualized log viewport
-- a search match + Jump to Latest button state
+ Janarthanan Js
 
-Example:
-
-```md
-![LogStream 50K screenshot](./screenshot.png)
-```
+ Developed using Vanilla JavaScript, HTML, CSS, Canvas for Script Wars 2026.
